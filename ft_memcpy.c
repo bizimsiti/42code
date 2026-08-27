@@ -27,15 +27,16 @@ void *ft_memcpy(void *dest, const void *src,size_t n)
     }
     return (dest);
 }
-int main()
-{
-    // char src[] = "hello";
-    // char dest[3] = "";
 
-    int a = 20;
-    int b = 10;
-printf("dest :%d\n",*(int *)ft_memcpy(&b,&a,sizeof(int)));
-    // memcpy(dest,src,3);
-    // dest[3] = '\0';
-    // printf("dest : %s\n",dest);
-}
+// int main()
+// {
+//     // char src[] = "hello";
+//     // char dest[3] = "";
+
+//     int a = 20;
+//     int b = 10;
+// printf("dest :%d\n",*(int *)ft_memcpy(&b,&a,sizeof(int)));
+//     // memcpy(dest,src,3);
+//     // dest[3] = '\0';
+//     // printf("dest : %s\n",dest);
+// }
