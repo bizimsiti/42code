@@ -19,12 +19,12 @@ int ft_strlcpy(char *dest,const char *src,int size)
     dest[i] = '\0';
     return (src_len);
 }
-#include <stdio.h>
-int main()
-{
-    char str[]="merhabaaa";
-    char dest[10]="ali";
-    ft_strlcpy(dest+3,str,sizeof(dest));
+// #include <stdio.h>
+// int main()
+// {
+//     char str[]="merhabaaa";
+//     char dest[10]="ali";
+//     ft_strlcpy(dest+3,str,sizeof(dest));
 
-    printf("dest : %s\n",dest);
-}
+//     printf("dest : %s\n",dest);
+// }
