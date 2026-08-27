@@ -1,9 +1,4 @@
-#include <stdlib.h>
-#include <stdio.h>
-
-int ft_strlen(const char *str);
-void *ft_memcpy(void *dest, const void *src,size_t n);
-
+#include "libft.h"
 char *ft_strjoin(const char *s1, const char *s2)
 {
     size_t s1_len;

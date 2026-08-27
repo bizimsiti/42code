@@ -1,6 +1,5 @@
 
-#include <stdio.h>
-#include <string.h>
+#include "libft.h"
 
 void *ft_memchr(const void *src,int c,size_t n)
 {
@@ -21,12 +20,12 @@ void *ft_memchr(const void *src,int c,size_t n)
     return (NULL);
 }
 
-int main(void)
-{
-    const char *cp = "Bilgisayar";
-    const char cd = 'B';
+// int main(void)
+// {
+//     const char *cp = "Bilgisayar";
+//     const char cd = 'B';
 
-    printf("%c karakterinin bellek adresi: %p\n", cd, ft_memchr(cp, cd, strlen(cp)));
+//     printf("%c karakterinin bellek adresi: %p\n", cd, ft_memchr(cp, cd, strlen(cp)));
 
-    return 0;
-}
+//     return 0;
+// }

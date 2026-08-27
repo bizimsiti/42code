@@ -1,8 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-int ft_strlcpy(char *dest,const char *src,int size);
-int ft_strlen(const char *str);
-char *ft_strdup(const char *str);
+#include "libft.h"
 
 char *ft_substr(const char *str,unsigned int pos,size_t len)
 {
@@ -25,11 +21,11 @@ char *ft_substr(const char *str,unsigned int pos,size_t len)
     return(new);
 }
 
-int main()
-{
-    char *str = "42_istanbul_turkiye";
-    char *new = ft_substr(str,3,50);
+// int main()
+// {
+//     char *str = "42_istanbul_turkiye";
+//     char *new = ft_substr(str,3,50);
 
-    printf("new : %s\n",new);
-    free(new);
-}
+//     printf("new : %s\n",new);
+//     free(new);
+// }

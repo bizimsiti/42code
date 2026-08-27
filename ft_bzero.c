@@ -1,6 +1,5 @@
 
-#include <strings.h>
-#include <stdio.h>
+#include "libft.h"
 void ft_bzero(void *src,size_t n)
 {
     unsigned char *s;

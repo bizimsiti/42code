@@ -1,5 +1,4 @@
-#include <stdio.h>
-#include <string.h>
+#include "libft.h"
 int ft_memcmp(const void *src1,const void *src2,size_t n)
 {
     const unsigned char *s1;
@@ -23,17 +22,17 @@ int ft_memcmp(const void *src1,const void *src2,size_t n)
 
 }
 
-int main(void)
-{
-    const char *cp1 = "Ailgisayar";
-    const char *cp2 = "B";
-    int ret;
+// int main(void)
+// {
+//     const char *cp1 = "Ailgisayar";
+//     const char *cp2 = "B";
+//     int ret;
 
-    ret = ft_memcmp(cp1, cp2, 10);
+//     ret = ft_memcmp(cp1, cp2, 10);
 
-    if(ret<0) printf("cp1 bellek içeriği cp2 bellek içeriğinden küçüktür!\n");
-    else if(ret>0) printf("cp2 bellek içeriği cp1 bellek içeriğinden küçüktür!\n");
-    else printf("cp1 bellek içeriği cp2 bellek içeriğine eşittir!\n");
+//     if(ret<0) printf("cp1 bellek içeriği cp2 bellek içeriğinden küçüktür!\n");
+//     else if(ret>0) printf("cp2 bellek içeriği cp1 bellek içeriğinden küçüktür!\n");
+//     else printf("cp1 bellek içeriği cp2 bellek içeriğine eşittir!\n");
 
-    return 0;
-}
+//     return 0;
+// }

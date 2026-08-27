@@ -1,6 +1,5 @@
 
-#include <stdio.h>
-#include <string.h>
+#include "libft.h"
 int ft_strncmp(const char *s1,const char *s2,size_t n)
 {
     size_t i;
@@ -14,18 +13,15 @@ int ft_strncmp(const char *s1,const char *s2,size_t n)
 }
 
 
-    int    main(void)
-    {
-        char    s1[] = "merhabaa";
-        char    s2[] = "merhabaz";
+// int    main(void)
+// {
+//     char    s1[] = "merhabaa";
+//     char    s2[] = "merhabaz";
 
-        // İlk 4 harfi karşılaştır ("test" == "test"):
-        if (strncmp(s1, s2, 4) == 0)
-            printf("İlk 4 harf tamamen aynı!\n");
+//     if (strncmp(s1, s2, 4) == 0)
+//         printf("İlk 4 harf tamamen aynı!\n");
 
-        // İlk 5 harfi karşılaştır ('1' vs '2'):
-        int fark = ft_strncmp(s1, s2, 8);
-        printf("5 harf farkı: %d\n", fark); // '1' (49) - '2' (50) = -1 basar!
-
-        return (0);
-    }
+//     int fark = ft_strncmp(s1, s2, 8);
+//     printf("5 harf farkı: %d\n", fark);
+//     return (0);
+// }

@@ -1,6 +1,6 @@
-#include <stdio.h>
-#include <string.h>
-char *ft_strchr(const char *src,int c)
+#include "libft.h"
+
+char *ft_strchr(const char *src, int c)
 {
     const unsigned char *s;
     unsigned char a;
@@ -9,25 +9,25 @@ char *ft_strchr(const char *src,int c)
     s = (unsigned char *)src;
     a = (unsigned char)c;
     i = 0;
-
-    while(s[i]!='\0')
+    while(s[i] != '\0')
     {
         if(s[i] == a)
             return ((char *)&s[i]);
         i++;
     }
-    
+    if (s[i] == a)
+        return ((char *)&s[i]);
     return (NULL);
 }
 
-int main(void)
-{
-    const char cdizi[] = "Bilgisayar";
-    char *ret;
+// int main(void)
+// {
+//     const char cdizi[] = "Bilgisayar";
+//     char *ret;
 
-    ret = ft_strchr(cdizi, 'c');
+//     ret = ft_strchr(cdizi, 'c');
 
-    printf("Bulunan karakterden itibaren dizi içeriği: %s\n", ret);
+//     printf("Bulunan karakterden itibaren dizi içeriği: %s\n", ret);
 
-    return 0;
-}
+//     return 0;
+// }

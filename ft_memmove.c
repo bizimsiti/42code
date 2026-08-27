@@ -1,5 +1,4 @@
-#include <stdio.h>
-#include <string.h>
+#include "libft.h"
 
 void *ft_memmove(void *dest,const void *src,size_t n)
 {
@@ -34,13 +33,13 @@ void *ft_memmove(void *dest,const void *src,size_t n)
     return (dest);
 }
 
-int main() {
-    // 1. Durum: Bellek alanlarının çakışması (Overlap)
-    char str[6] = "123456";
+// int main() {
+//     // 1. Durum: Bellek alanlarının çakışması (Overlap)
+//     char str[6] = "123456";
     
-    ft_memmove(str,str+2,4);
+//     ft_memmove(str,str+2,4);
 
-    printf("str : %s\n",str);
+//     printf("str : %s\n",str);
 
-    return 0;
-}
+//     return 0;
+// }

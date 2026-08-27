@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include "libft.h"
 
 void *ft_memset(void *dest,int c,size_t n)
 {
@@ -20,14 +20,14 @@ void *ft_memset(void *dest,int c,size_t n)
      return (dest);
 }
 
-int main(void)
-{
-    char cdizi[] = "Bilgisayar";
+// int main(void)
+// {
+//     char cdizi[] = "Bilgisayar";
 
-    printf("cdizi bellek içeriği: %s\n", cdizi);
+//     printf("cdizi bellek içeriği: %s\n", cdizi);
 
-    ft_memset(cdizi,'*',5);
-    printf("cdizi bellek içeriği: %s", cdizi);
+//     ft_memset(cdizi,'*',5);
+//     printf("cdizi bellek içeriği: %s", cdizi);
 
-    return 0;
-}
+//     return 0;
+// }

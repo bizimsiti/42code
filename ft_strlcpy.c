@@ -1,7 +1,9 @@
-int ft_strlcpy(char *dest,const char *src,int size)
+#include "libft.h"
+
+size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 {
-    int src_len;
-    int i;
+    size_t src_len;
+    size_t i;
 
     src_len = 0;
     while(src[src_len]!='\0')

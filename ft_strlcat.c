@@ -1,9 +1,11 @@
-int ft_strlcat(char *dest,const char *src,int size)
+#include "libft.h"
+
+size_t	ft_strlcat(char *dest, const char *src, size_t size)
 {
-    int src_len;
-    int dest_len;
-    int src_index;
-    int i;
+    size_t src_len;
+    size_t dest_len;
+    size_t src_index;
+    size_t i;
 
     src_len = 0;
     while(src[src_len]!='\0')
@@ -35,13 +37,13 @@ int ft_strlcat(char *dest,const char *src,int size)
 
 }
 
-#include <stdio.h>
-int main()
-{
-    char dest[8] = "alimetin";
-    char str[] = "naber";
+// #include <stdio.h>
+// int main()
+// {
+//     char dest[8] = "alimetin";
+//     char str[] = "naber";
     
 
-    printf("ft_strlcat : %d\n",ft_strlcat(dest,str,3));
-    printf("dest : %s\n",dest);
-}
+//     printf("ft_strlcat : %d\n",ft_strlcat(dest,str,3));
+//     printf("dest : %s\n",dest);
+// }

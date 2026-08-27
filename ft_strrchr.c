@@ -1,5 +1,4 @@
-#include <stdio.h>
-#include <string.h>
+#include "libft.h"
 
 char *ft_strrchr(const char *src,int c)
 {
@@ -26,14 +25,14 @@ char *ft_strrchr(const char *src,int c)
     
 }
 
-int main(void)
-{
-    const char cdizi[] = "bonjour_42_istanbul";
-    char *ret;
+// int main(void)
+// {
+//     const char cdizi[] = "bonjour_42_istanbul";
+//     char *ret;
 
-    ret = ft_strrchr(cdizi, '_');
+//     ret = ft_strrchr(cdizi, '_');
 
-    printf("Bulunan karakterden itibaren dizi içeriği: %s\n", ret);
+//     printf("Bulunan karakterden itibaren dizi içeriği: %s\n", ret);
 
-    return 0;
-}
+//     return 0;
+// }
