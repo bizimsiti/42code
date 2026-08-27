@@ -15,19 +15,19 @@ void ft_bzero(void *src,size_t n)
     }
 }
 
-  int    main(void)
-    {
-        char    str[] = "ali";
-        for (int i = 0; i < 4; i++)
-        {
-            printf("str[%d] = %d\n", i, str[i]);                                                      
-        }
-        printf("----------\n");
-        ft_bzero(str, sizeof(str));
-        for (int i = 0; i < 4; i++)
-        {
-            printf("str[%d] = %d\n", i, str[i]);                                                      
-        }
+//   int    main(void)
+//     {
+//         char    str[] = "ali";
+//         for (int i = 0; i < 4; i++)
+//         {
+//             printf("str[%d] = %d\n", i, str[i]);                                                      
+//         }
+//         printf("----------\n");
+//         ft_bzero(str, sizeof(str));
+//         for (int i = 0; i < 4; i++)
+//         {
+//             printf("str[%d] = %d\n", i, str[i]);                                                      
+//         }
 
-        return (0);
-    }
+//         return (0);
+//     }
