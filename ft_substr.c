@@ -11,7 +11,7 @@ char *ft_substr(const char *str,unsigned int pos,size_t len)
     str_len = ft_strlen(str);
     if(pos > str_len)
         return (ft_strdup(""));
-    if(len > str_len)
+    if(len > str_len - pos)
         len = str_len - pos;
     
     new = (char *)malloc((len +1)*sizeof(char));
