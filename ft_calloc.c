@@ -40,32 +40,3 @@ void *ft_calloc(size_t count,size_t size)
 //         free(arr);
 //         return (0);
 //     }
-
-int    main(void)
-    {
-        int        *arr;
-        void    *p_zero;
-        void    *p_over;
-        int        i;
-
-        arr = (int *)ft_calloc(4, sizeof(int));
-        if (!arr)
-            return (1);
-        i = 0;
-        while (i < 4)
-        {
-            printf("arr[%d]: %d\n", i, arr[i]);
-            i++;
-        }
-        free(arr);
-
-        p_zero = ft_calloc(0, 0);
-        printf("p_zero (0, 0): %s\n", p_zero ? "OK (Non-NULL)" : "FAIL (NULL)");
-        free(p_zero);
-
-        p_over = ft_calloc(SIZE_MAX, 2);
-        printf("p_over (Overflow): %s\n", p_over ? "FAIL" : "OK (NULL)");
-        free(p_over);
-
-        return (0);
-    }
