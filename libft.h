@@ -5,6 +5,12 @@
 #include <stdio.h>
 #include <unistd.h>
 
+typedef struct		s_list
+{
+    void    *content;
+    struct s_list *next;
+}   t_list;
+
 int ft_tolower(int c);
 int ft_toupper(int c);
 int ft_strncmp(const char *s1, const char *s2,size_t n);
