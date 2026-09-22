@@ -1,71 +1,55 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_itoa.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 20:26:13 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/23 00:09:59 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
-
-char *ft_itoa(int n)
+#include <stdio.h>
+static int	get_len(int n)
 {
-    char *str;
-    size_t len;
-    int number;
-    int is_negative;
-    if (n == 0)
-        return (ft_strdup("0"));
-    if(n == -2147483648)
-        return (ft_strdup("-2147483648"));
-    
-    
-    is_negative = 0;
-    if(n < 0)
-    {
-        is_negative = 1;
-        n = -n;
-    }
-    len = is_negative;
-    number = n;
-    while(number != 0)
-    {
-        number /= 10;
-        len++;
-    }
-    str = (char *)malloc((len + 1)*sizeof(char));
-    if(!str)
-        return(NULL);
-    
-    str[len] = '\0';
+	int	len;
 
-    while(n > 0)
-    {
-        len--;
-        str[len] = (n %10) + '0';
-        n /=10;
-    }
-    if(is_negative)
-        str[0] = '-';
-
-    return(str);
+	len = 0;
+	if (n <= 0)
+		len = 1;
+	while (n != 0)
+	{
+		len++;
+		n /= 10;
+	}
+	return (len);
 }
 
-int    main(void)
-    {
-        char    *s;
+char	*ft_itoa(int n)
+{
+	char	*str;
+	int		len;
+	long	num;
 
-        s = ft_itoa(42);
-        printf("42         : %s\n", s);
-        free(s);
-
-        s = ft_itoa(-1234);
-        printf("-1234      : %s\n", s);
-        free(s);
-
-        s = ft_itoa(0);
-        printf("0          : %s\n", s);
-        free(s);
-
-        s = ft_itoa(-2147483648);
-        printf("INT_MIN    : %s\n", s);
-        free(s);
-
-        s = ft_itoa(2147483647);
-        printf("INT_MAX    : %s\n", s);
-        free(s);
-
-        return (0);
-    }
+	num = n;
+	len = get_len(n);
+	str = (char *)malloc((len + 1) * sizeof(char));
+	if (!str)
+		return (NULL);
+	str[len] = '\0';
+	if (num == 0)
+		str[0] = '0';
+	if (num < 0)
+	{
+		str[0] = '-';
+		num = -num;
+	}
+	while (num > 0)
+	{
+		str[--len] = (num % 10) + '0';
+		num /= 10;
+	}
+	return (str);
+}

@@ -1,45 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_memmove.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 16:02:29 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/23 00:10:17 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
-
-void *ft_memmove(void *dest,const void *src,size_t n)
+#include <stdio.h>
+void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-    unsigned char *d;
-    const unsigned char *s;
-    size_t i;
+	size_t	i;
 
-    if(!dest && !src)
-        return (NULL);
-
-    d = (unsigned char *)dest;
-    s = (const unsigned char *)src;
-    
-    if(d<s)
-    {
-        i = 0;
-        while(i<n)
-        {
-            d[i] = s[i];
-            i++;
-        }
-    }
-    else
-    {
-        i = n;
-        while(i>0)
-        {
-            i--;
-            d[i]= s[i];
-        }
-    }
-    return (dest);
+	if (!dest && !src)
+		return (NULL);
+	i = 0;
+	if (dest < src)
+	{
+		while (i < n)
+		{
+			((unsigned char *)dest)[i] = ((unsigned char *)src)[i];
+			i++;
+		}
+	}
+	else
+	{
+		while (n > 0)
+		{
+			n--;
+			((unsigned char *)dest)[n] = ((unsigned char *)src)[n];
+		}
+	}
+	return (dest);
 }
-
-// int main() {
-//     // 1. Durum: Bellek alanlarının çakışması (Overlap)
-//     char str[6] = "123456";
-    
-//     ft_memmove(str,str+2,4);
-
-//     printf("str : %s\n",str);
-
-//     return 0;
-// }

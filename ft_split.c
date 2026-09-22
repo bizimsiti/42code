@@ -1,89 +1,84 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 19:49:58 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/23 00:10:34 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
-
-static size_t count_word(const char *str,char c)
+#include <stdio.h>
+static size_t	count_words(const char *str, char c)
 {
-    size_t count;
-    int word;
+	size_t	count;
+	int		word;
 
-    count = 0;
-    word = 0;
-    while(*str != '\0')
-    {
-        if(*str != c && word == 0)
-        {
-            word = 1;
-            count++;
-        }
-        else if(*str == c)
-        {
-            word = 0;
-        }
-        str++;
-    }
-    return (count);
+	count = 0;
+	word = 0;
+	while (*str != '\0')
+	{
+		if (*str != c && word == 0)
+		{
+			word = 1;
+			count++;
+		}
+		else if (*str == c)
+		{
+			word = 0;
+		}
+		str++;
+	}
+	return (count);
 }
 
-static void	*free_all(char **tab, size_t i)
+static void	*free_all(char **str, size_t i)
 {
 	while (i > 0)
 	{
 		i--;
-		free(tab[i]);
+		free(str[i]);
 	}
-	free(tab);
+	free(str);
 	return (NULL);
 }
 
-char **ft_split(const char *s, char c)
+static char	**fill_words(char **new, char const *s, char c)
 {
-    char **new;
-    size_t total_words;
-    size_t word_len;
-    size_t i;
+	size_t	i;
+	size_t	len;
 
-    if(!s)
-        return(NULL);
-    total_words = count_word(s,c);
-    i=0;
-    new = (char **)malloc((total_words + 1) * sizeof(char *));
-    if(!new)
-        return (NULL);
-
-    while(*s != '\0')
-    {
-        while(*s == c)
-            s++;
-        if(*s == '\0')
-            break;
-        word_len = 0;
-        while(s[word_len] != '\0' && s[word_len] != c)
-            word_len++;
-        new[i] = ft_substr(s,0,word_len);
-        if (!new[i])
-            return (free_all(new, i));
-        i++;
-        s+=word_len;
-    }
-    new[i] = NULL;
-    return (new);
+	i = 0;
+	while (*s != '\0')
+	{
+		while (*s == c)
+			s++;
+		if (*s == '\0')
+			break ;
+		len = 0;
+		while (s[len] != '\0' && s[len] != c)
+			len++;
+		new[i] = ft_substr(s, 0, len);
+		if (!new[i])
+			return (free_all(new, i));
+		i++;
+		s += len;
+	}
+	new[i] = NULL;
+	return (new);
 }
 
-int    main(void)
-    {
-        char    **res;
-        int        i;
+char	**ft_split(char const *s, char c)
+{
+	char	**new;
 
-        res = ft_split("-  selam-naber  ali ben- ", '-');
-        if (!res)
-            return (1);
-        i = 0;
-        while (res[i])
-        {
-            printf("res[%d] = %s\n", i, res[i]);
-            free(res[i]);
-            i++;
-        }
-         printf("res[%d] = %s (Adres: %p)\n", i, res[i], (void *)res[i]);
-        free(res);
-        return (0);
-    }
+	if (!s)
+		return (NULL);
+	new = (char **)malloc((count_words(s, c) + 1) * sizeof(char *));
+	if (!new)
+		return (NULL);
+	return (fill_words(new, s, c));
+}

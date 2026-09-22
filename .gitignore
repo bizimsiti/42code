@@ -2,7 +2,7 @@
 *.out
 a.out
 *.exe
-
+*.txt
 # Object Files
 *.o
 

@@ -1,16 +1,18 @@
-#include "libft.h"
-#include <fcntl.h>
-void ft_putchar_fd(char c, int fd)
-{
-    write(fd,&c,1);
-}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 20:45:00 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/16 18:19:48 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-// int main()
-// {
-//     int fd;
-//     fd = open("test.txt",O_WRONLY | O_CREAT);
-//     ft_putchar_fd('A', fd); // Ekrana 'A' basar!
-//     ft_putchar_fd('\n', fd);
-//     close(fd);
-//     return (0);
-// }
+#include "libft.h"
+
+void	ft_putchar_fd(char c, int fd)
+{
+	write(fd, &c, 1);
+}

@@ -1,11 +1,25 @@
-#include <stddef.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 15:49:31 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/15 14:24:19 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-size_t	ft_strlen(const char *s)
+#include "libft.h"
+
+size_t	ft_strlen(const char *str)
 {
-	size_t	len;
+	size_t	count;
 
-	len = 0;
-	while (s[len] != '\0')
-		len++;
-	return (len);
+	count = 0;
+	while (str[count] != '\0')
+	{
+		count++;
+	}
+	return (count);
 }

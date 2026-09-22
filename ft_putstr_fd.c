@@ -1,24 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 20:47:02 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/15 20:08:12 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
-#include <fcntl.h>
-void ft_putstr_fd(char *s, int fd)
+
+void	ft_putstr_fd(char *s, int fd)
 {
-    int i;
-    if(!s)
-        return;
+	int	i;
 
-    i = 0;
-    while(s[i]!= '\0')
-    {
-        write(fd,&s[i],1);
-        i++;
-    }
+	if (!s)
+		return ;
+	i = 0;
+	while (s[i] != '\0')
+	{
+		write(fd, &s[i], 1);
+		i++;
+	}
 }
-
-// int main()
-// {
-//     int fd;
-//     fd = open("test.txt",O_WRONLY | O_CREAT,0644);
-//     ft_putstr_fd("selam", fd); // Ekrana 'A' basar!
-//     close(fd);
-//     return (0);
-// }

@@ -1,38 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strrchr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/09 17:04:06 by mmetin            #+#    #+#             */
+/*   Updated: 2026/09/15 14:24:38 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-char *ft_strrchr(const char *src,int c)
+char	*ft_strrchr(const char *str, int c)
 {
-    const unsigned char *s;
-    unsigned char a;
-    int i;
+	unsigned char	*s;
+	unsigned char	a;
+	int				i;
+	int				str_len;
 
-    int src_len;
-    src_len = 0;
-    a = (unsigned char)c;
-    s = (unsigned char *)src;
-    while(s[src_len] !='\0')
-        src_len++;
-    i = src_len;
-    while(i>=0)
-    {
-        if(s[i]==a)
-        {
-            return ((char *)&s[i]);
-        }
-        i--;
-    }
-    return (NULL);
-    
+	s = (unsigned char *)str;
+	a = (unsigned char)c;
+	str_len = 0;
+	while (str[str_len] != '\0')
+	{
+		str_len++;
+	}
+	i = str_len;
+	while (i >= 0)
+	{
+		if (s[i] == a)
+		{
+			return ((char *)&s[i]);
+		}
+		i--;
+	}
+	return (NULL);
 }
-
-// int main(void)
-// {
-//     const char cdizi[] = "bonjour_42_istanbul";
-//     char *ret;
-
-//     ret = ft_strrchr(cdizi, '_');
-
-//     printf("Bulunan karakterden itibaren dizi içeriği: %s\n", ret);
-
-//     return 0;
-// }
