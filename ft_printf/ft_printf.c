@@ -1,14 +1,16 @@
-#include <stdio.h>
-#include <stdarg.h>
-#include <unistd.h>
-#include "ft_putnbr_fd.c"
-#include "ft_putnbr_base.c"
-#include "ft_putstr.c"
-#include "ft_putnbr_unsigned.c"
-#include "ft_put_hexa.c"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 15:19:04 by mmetin            #+#    #+#             */
+/*   Updated: 2026/10/14 15:19:04 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-
-
+#include "libftprintf.h"
 void ft_printf(char *format, ...) {
     va_list args;
     va_start(args, format);
@@ -66,20 +68,4 @@ void ft_printf(char *format, ...) {
     }
     va_end(args);
 }
-int main() {
-  
-    // char *str = "";
-    // int a = -0;
-    // printf("unsigned decimal : %u\n",a);
-    // ft_printf("unsigned decimal : %u\n",a);
-    // unsigned int a = 8776323;
-    // char *str = "selam";
-    // char *ptr = str;
-    //ft_printf("hexa :%X, string : %s, pointer : %p\n",NULL,NULL,NULL);
-    // printf("hexa :%X, string : %s, pointer : %p\n",NULL,NULL,NULL);
-    // char s = '%';
-    printf("%%\n");
-    ft_printf("%%\n");
 
-    return 0;
-}

@@ -1,7 +1,18 @@
-#include <unistd.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putnbr_base.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 15:17:43 by mmetin            #+#    #+#             */
+/*   Updated: 2026/10/14 16:02:06 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-// Tabanın geçerli olup olmadığını kontrol eden fonksiyon
-unsigned long	check_base(char *base)
+#include "libftprintf.h"
+
+static unsigned long	check_base(char *base)
 {
 	int	i;
 	int	j;
@@ -22,7 +33,7 @@ unsigned long	check_base(char *base)
 	}
 	if (i < 2)
 		return (0);
-	return (i); // Taban uzunluğunu döner (poneyvif için 8)
+	return (i);
 }
 
 void	ft_putnbr_base(unsigned long nbr, char *base)

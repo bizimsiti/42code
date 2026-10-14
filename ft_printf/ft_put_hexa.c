@@ -1,4 +1,18 @@
-void ft_convert_hexa(unsigned int nbr,char *base)
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_put_hexa.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 16:01:55 by mmetin            #+#    #+#             */
+/*   Updated: 2026/10/14 16:01:57 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libftprintf.h"
+
+static void ft_convert_hexa(unsigned int nbr,char *base)
 {
     unsigned int base_len = 16;
 	if (nbr>= base_len)
