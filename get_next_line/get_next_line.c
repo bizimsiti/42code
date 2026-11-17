@@ -6,7 +6,7 @@
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 13:12:40 by mmetin            #+#    #+#             */
-/*   Updated: 2026/11/14 19:13:40 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/11/17 03:30:35 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,12 @@ char	*get_return_value(char *str)
 	return (new);
 }
 
-char *update_value(char *str)
+char	*update_value(char *str)
 {
-	int i,j;
-	char *new;
+	char	*new;
+	int		k;
+
+	int i, j, n_idx;
 	if (!str || !str[0])
 		return (NULL);
 	i = 0;
@@ -49,6 +51,27 @@ char *update_value(char *str)
 	{
 		i++;
 	}
+	n_idx = i;
+	k = 0;
+	while (str[i] != '\0')
+	{
+		k++;
+		i++;
+	}
+	new = malloc((k + 2) * sizeof(char));
+	if (!new)
+		return (NULL);
+	j = 0;
+	while (str[n_idx + 1] != '\0')
+	{
+		new[j] = str[n_idx + 1];
+		j++;
+		n_idx++;
+	}
+	free(str);
+	new[j] = '\0';
+	
+	return (new);
 }
 
 char	*get_next_line(int fd)
@@ -85,20 +108,24 @@ char	*get_next_line(int fd)
 		temp_string = ft_strjoin(temp_string, line);
 	}
 	free(line);
+	// printf("temp : %s\n", temp_string);
 	gnl = get_return_value(temp_string);
+	temp_string = update_value(temp_string);
+	// printf("updated : %s\n", temp_string);
 	return (gnl);
 }
 
 int	main(void)
 {
-	int	fd;
-	char *value;
-	char *val2;
-	fd = open("test.txt", O_CREAT | O_RDWR, 0644);
-	value = get_next_line(fd);
-	val2 = get_next_line(fd);
-	printf("%s",value);
-	printf("%s",val2);
+	int		fd;
+	char	*value;
 
-	free(value);
+	fd = open("test.txt", O_CREAT | O_RDWR, 0644);
+	
+	while ((value = get_next_line(fd)) != NULL)
+	{
+		
+		printf("%s",value);
+		free(value);
+	}
 }
