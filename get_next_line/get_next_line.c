@@ -6,7 +6,7 @@
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 13:12:40 by mmetin            #+#    #+#             */
-/*   Updated: 2026/11/17 03:30:35 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/11/17 03:43:06 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,11 @@ char	*update_value(char *str)
 	{
 		i++;
 	}
+	if (str[i] == '\0')
+	{
+		free(str);
+		return (NULL);
+	}
 	n_idx = i;
 	k = 0;
 	while (str[i] != '\0')
@@ -60,7 +65,10 @@ char	*update_value(char *str)
 	}
 	new = malloc((k + 2) * sizeof(char));
 	if (!new)
+	{
+		free(str);
 		return (NULL);
+	}
 	j = 0;
 	while (str[n_idx + 1] != '\0')
 	{
@@ -70,7 +78,6 @@ char	*update_value(char *str)
 	}
 	free(str);
 	new[j] = '\0';
-	
 	return (new);
 }
 
@@ -121,11 +128,9 @@ int	main(void)
 	char	*value;
 
 	fd = open("test.txt", O_CREAT | O_RDWR, 0644);
-	
 	while ((value = get_next_line(fd)) != NULL)
 	{
-		
-		printf("%s",value);
+		printf("%s", value);
 		free(value);
 	}
 }
