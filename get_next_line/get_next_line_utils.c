@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/17 16:26:38 by mmetin            #+#    #+#             */
+/*   Updated: 2026/11/17 16:26:44 by mmetin           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -40,7 +52,6 @@ char	*ft_strchr(const char *str, int c)
 	return (NULL);
 }
 
-
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	size_t			i;
@@ -81,13 +92,13 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		return (NULL);
 	str_len = ft_strlen(s);
 	if (start > str_len)
-    {
-        new = malloc(1);
-        if(!new)
-            return NULL;
-        new[0] = '\0';
-        return new;
-    }
+	{
+		new = malloc(1);
+		if (!new)
+			return (NULL);
+		new[0] = '\0';
+		return (new);
+	}
 	if (len > str_len - start)
 		len = str_len - start;
 	new = (char *)malloc((len + 1) * sizeof(char));
