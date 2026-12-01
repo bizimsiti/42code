@@ -2,88 +2,66 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+
-	+:+     */
-/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+
-	+#+        */
-/*                                                +#+#+#+#+#+
-	+#+           */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 15:19:04 by mmetin            #+#    #+#             */
-/*   Updated: 2026/10/14 15:19:04 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/12/02 01:14:58 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-
-void	handle_format(char *format, va_list args)
+static int	ft_put_ptr(void *ptr)
 {
-	if (*format == '%' && *(format + 1) == 'c')
-	{
-		write(1, (char)va_arg(args, int), 1);
-		format += 2;
-	}
+	int	len;
+
+	len = ft_putstr("0x");
+	len += ft_putnbr_base((unsigned long)ptr, "0123456789abcdef");
+	return (len);
 }
-void	ft_printf(char *format, ...)
-{
-	va_list args;
-	// if (!format)
-	// 	return (-1);
-	va_start(args, format);
 
-	while (*format != '\0')
+static int	handle_format(char format, va_list *args)
+{
+	if (format == 'c')
+		return (ft_putchar_fd((char)va_arg(*args, int), 1));
+	else if (format == 's')
+		return (ft_putstr(va_arg(*args, char *)));
+	else if (format == 'd' || format == 'i')
+		return (ft_putnbr_fd(va_arg(*args, int), 1));
+	else if (format == 'p')
+		return (ft_put_ptr(va_arg(*args, void *)));
+	else if (format == 'u')
+		return (ft_putnbr_unsigned(va_arg(*args, unsigned int)));
+	else if (format == 'x' || format == 'X')
+		return (ft_put_hexa(va_arg(*args, unsigned int), format));
+	else if (format == '%')
+		return (ft_putchar_fd('%', 1));
+	return (0);
+}
+
+int	ft_printf(const char *format, ...)
+{
+	va_list	args;
+	int		len;
+
+	if (!format)
+		return (-1);
+	va_start(args, format);
+	len = 0;
+	while (*format)
 	{
-		if (*format == '%' && *(format + 1) == 'c')
+		if (*format == '%')
 		{
-			char data = (char)va_arg(args, int);
-			write(1, &data, 1);
-			format += 2;
-		}
-		else if (*format == '%' && *(format + 1) == 's')
-		{
-			char *data = (char *)va_arg(args, char *);
-			ft_putstr(data);
-			format += 2;
-		}
-		else if ((*format == '%' && *(format + 1) == 'd') || (*format == '%'
-				&& *(format + 1) == 'i'))
-		{
-			int data = (int)va_arg(args, int);
-			ft_putnbr_fd(data, 1);
-			format += 2;
-		}
-		else if (*format == '%' && *(format + 1) == 'p')
-		{
-			unsigned long data = (unsigned long)va_arg(args, void *);
-			ft_putstr("0x");
-			ft_putnbr_base(data, "0123456789abcdef");
-			format += 2;
-		}
-		else if (*format == '%' && *(format + 1) == 'u')
-		{
-			unsigned int data = (unsigned int)va_arg(args, unsigned int);
-			ft_putnbr_unsigned(data);
-			format += 2;
-		}
-		else if (*format == '%' && (*(format + 1) == 'x' || *(format
-					+ 1) == 'X'))
-		{
-			char specifier = *(format + 1);
-			unsigned int data = (unsigned int)va_arg(args, unsigned int);
-			ft_put_hexa(data, specifier);
-			format += 2;
-		}
-		else if (*format == '%' && *(format + 1) == '%')
-		{
-			char percent_sign = *(format + 1);
-			write(1, &percent_sign, 1);
-			format += 2;
+			format++;
+			if (!*format)
+				break ;
+			len += handle_format(*format, &args);
 		}
 		else
-		{
-			write(1, format, 1);
-			format++;
-		}
+			len += ft_putchar_fd(*format, 1);
+		format++;
 	}
 	va_end(args);
+	return (len);
 }

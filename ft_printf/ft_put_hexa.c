@@ -12,25 +12,29 @@
 
 #include "ft_printf.h"
 
-static void ft_convert_hexa(unsigned int nbr,char *base)
+static int	ft_convert_hexa(unsigned int nbr, char *base)
 {
-    unsigned int base_len = 16;
-	if (nbr>= base_len)
+	unsigned int	base_len;
+	int				len;
+
+	base_len = 16;
+	len = 0;
+	if (nbr >= base_len)
 	{
-		ft_convert_hexa(nbr / base_len, base);
-		ft_convert_hexa(nbr % base_len, base);
+		len += ft_convert_hexa(nbr / base_len, base);
+		len += ft_convert_hexa(nbr % base_len, base);
 	}
 	else
-	{
-		write(1, &base[nbr], 1);
-	}
+		len += write(1, &base[nbr], 1);
+	return (len);
 }
-void ft_put_hexa(unsigned int nbr,char specifier)
+
+int	ft_put_hexa(unsigned int nbr, char specifier)
 {
-    char *base = "0123456789abcdef";
-    if(specifier == 'X')
-    {
-        base = "0123456789ABCDEF";
-    }
-	ft_convert_hexa(nbr,base);
+	char	*base;
+
+	base = "0123456789abcdef";
+	if (specifier == 'X')
+		base = "0123456789ABCDEF";
+	return (ft_convert_hexa(nbr, base));
 }

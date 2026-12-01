@@ -36,22 +36,21 @@ static unsigned long	check_base(char *base)
 	return (i);
 }
 
-void	ft_putnbr_base(unsigned long nbr, char *base)
+int	ft_putnbr_base(unsigned long nbr, char *base)
 {
-	unsigned long			base_len;
-	unsigned long	nb;
+	unsigned long	base_len;
+	int				len;
 
 	base_len = check_base(base);
 	if (base_len == 0)
-		return ;
-	nb = nbr;
-	if (nb >= base_len)
+		return (0);
+	len = 0;
+	if (nbr >= base_len)
 	{
-		ft_putnbr_base(nb / base_len, base);
-		ft_putnbr_base(nb % base_len, base);
+		len += ft_putnbr_base(nbr / base_len, base);
+		len += ft_putnbr_base(nbr % base_len, base);
 	}
 	else
-	{
-		write(1, &base[nb], 1);
-	}
+		len += write(1, &base[nbr], 1);
+	return (len);
 }

@@ -12,13 +12,13 @@
 
 #include "ft_printf.h"
 
-void ft_putnbr_unsigned(unsigned int n)
+int	ft_putnbr_unsigned(unsigned int n)
 {
-    char c;
-    if(n>=10)
-    {
-        ft_putnbr_unsigned(n/10);
-    }
-    c = '0'+(n%10);
-    write(1,&c,1);
+	int	len;
+
+	len = 0;
+	if (n >= 10)
+		len += ft_putnbr_unsigned(n / 10);
+	len += ft_putchar_fd('0' + (n % 10), 1);
+	return (len);
 }

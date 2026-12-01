@@ -11,16 +11,17 @@
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
-#define FT_PRINTF_H
+# define FT_PRINTF_H
 
-#include <stdarg.h>
-#include <unistd.h>
+# include <stdarg.h>
+# include <unistd.h>
 
-void ft_printf(char *format, ...);
-void ft_put_hexa(unsigned int nbr,char specifier);
-void	ft_putchar_fd(char c, int fd);
-void	ft_putnbr_fd(int n, int fd);
-void	ft_putnbr_base(unsigned long nbr, char *base);
-void ft_putnbr_unsigned(unsigned int n);
-void    ft_putstr(char *str);
+int		ft_printf(const char *format, ...);
+int		ft_put_hexa(unsigned int nbr, char specifier);
+int		ft_putchar_fd(char c, int fd);
+int		ft_putnbr_fd(int n, int fd);
+int		ft_putnbr_base(unsigned long nbr, char *base);
+int		ft_putnbr_unsigned(unsigned int n);
+int		ft_putstr(char *str);
+
 #endif

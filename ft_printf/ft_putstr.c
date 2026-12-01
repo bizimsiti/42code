@@ -12,13 +12,17 @@
 
 #include "ft_printf.h"
 
-void    ft_putstr(char *str)
+int	ft_putstr(char *str)
 {
-    int i;
-    i = 0;
-    while (str[i] != '\0')
-    {
-        write(1, &str[i], 1);
-        i++;
-    }
+	int	i;
+
+	if (!str)
+		return (write(1, "(null)", 6));
+	i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+	return (i);
 }

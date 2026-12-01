@@ -12,6 +12,6 @@
         // Sayı ve Hex testi
         ft_printf("Benim printf: %d - %x - %%\n", 42, 255);
                                                                                                                                                                          
-        printf("toplam sayı : %d",printf("Orijin printf: %d - %x - %%\n", 42, 255),12);
+        printf("toplam sayı : %d",printf("Orijin printf: %d - %x - %%\n", 42, 255));
         return (0);
     }
