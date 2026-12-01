@@ -6,11 +6,11 @@
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 15:18:37 by mmetin            #+#    #+#             */
-/*   Updated: 2026/10/14 16:02:36 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/12/01 22:42:44 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libftprintf.h"
+#include "ft_printf.h"
 
 void    ft_putstr(char *str)
 {

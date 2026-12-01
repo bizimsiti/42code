@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   libftprintf.h                                      :+:      :+:    :+:   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 15:03:54 by mmetin            #+#    #+#             */
-/*   Updated: 2026/10/14 16:01:27 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/12/01 22:41:45 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef LIBFTPRINTF_H
-#define LIBFTPRINTF_H
+#ifndef FT_PRINTF_H
+#define FT_PRINTF_H
 
 #include <stdarg.h>
 #include <unistd.h>

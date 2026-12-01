@@ -6,11 +6,11 @@
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 16:01:55 by mmetin            #+#    #+#             */
-/*   Updated: 2026/10/14 16:01:57 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/12/01 22:44:02 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libftprintf.h"
+#include "ft_printf.h"
 
 static void ft_convert_hexa(unsigned int nbr,char *base)
 {
