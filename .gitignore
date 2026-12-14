@@ -19,3 +19,7 @@ a.out
 Thumbs.db
 .vscode/
 .idea/
+
+#python
+__pycache__/
+main.py
