@@ -6,7 +6,7 @@
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 13:12:40 by mmetin            #+#    #+#             */
-/*   Updated: 2026/11/22 01:14:25 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:06:12 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,28 +18,23 @@ char	*read_file(int fd, char *temp_string)
 	char	*line;
 	char	*temp_s;
 
-	if (ft_strchr(temp_string, '\n'))
-		return (temp_string);
 	line = malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (!line)
 		return (NULL);
 	read_size = 1;
-	while (read_size > 0)
+	while (temp_string && !ft_strchr(temp_string, '\n') && read_size > 0)
 	{
 		read_size = read(fd, line, BUFFER_SIZE);
 		if (read_size == -1)
 		{
-			free(line);
 			free(temp_string);
 			temp_string = NULL;
-			return (NULL);
+			break ;
 		}
 		line[read_size] = '\0';
 		temp_s = temp_string;
 		temp_string = ft_strjoin(temp_s, line);
 		free(temp_s);
-		if(ft_strchr(line,'\n'))
-			break;
 	}
 	free(line);
 	return (temp_string);
@@ -121,16 +116,15 @@ char	*get_next_line(int fd)
 	return (return_value);
 }
 
-// int	main(void)
-// {
-// 	int		fd;
-// 	char	*value;
-
-// 	fd = open("test.txt", O_CREAT | O_RDWR, 0644);
-// 	while ((value = get_next_line(fd)) != NULL)
-// 	{
-// 		printf("%s", value);
-// 		free(value);
-// 	}
-// 	system("leaks a.out");
-// }
+#include <fcntl.h>
+#include <stdio.h>
+int main()
+{
+	int fd;
+	char *line;
+	fd =  open("test.txt", O_CREAT | O_RDWR,0644);
+	line = get_next_line(fd);
+	printf("%s",line);
+	free(line);
+	close(fd);
+}

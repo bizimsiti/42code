@@ -1,30 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   adaptive_sort.c                                    :+:      :+:    :+:   */
+/*   ft_putnbr_base.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/25 18:53:54 by emirhyil          #+#    #+#             */
-/*   Updated: 2026/11/26 03:49:27 by mmetin           ###   ########.fr       */
+/*   Created: 2026/10/14 15:17:43 by mmetin            #+#    #+#             */
+/*   Updated: 2026/12/01 22:42:44 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "ft_printf.h"
 
-void	adaptive_sort(t_stack *a, t_stack *b)
+int	ft_putnbr_base(unsigned long nbr, char *base)
 {
-	double	disorder;
+	unsigned long	base_len;
+	int				len;
 
-	if (!a || !b || a->size < 2)
-		return ;
-	disorder = compute_disorder(a);
-	if (disorder == 0.0)
-		return ;
-	if (disorder < 0.2)
-		simple_sort(a, b);
-	else if (disorder < 0.5)
-		medium_sort(a, b);
-	else
-		complex_sort(a, b);
+	if (!base)
+		return (0);
+	base_len = 0;
+	while (base[base_len])
+		base_len++;
+	if (base_len < 2)
+		return (0);
+	len = 0;
+	if (nbr >= base_len)
+		len += ft_putnbr_base(nbr / base_len, base);
+	len += write(1, &base[nbr % base_len], 1);
+	return (len);
 }

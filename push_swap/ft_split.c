@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: emirhyil <emirhyil@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 19:49:58 by mmetin            #+#    #+#             */
-/*   Updated: 2026/11/23 18:58:33 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/11/27 15:17:51 by emirhyil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
 static size_t	count_words(const char *str, char c)
 {
 	size_t	count;
@@ -33,23 +34,25 @@ static size_t	count_words(const char *str, char c)
 	}
 	return (count);
 }
-static char    *get_word(const char *s, size_t len)
-    {                                                                                                                                         
-        char    *word;                                                                                                                               
-        size_t    i;                                                                                                                                 
-  
-        word = (char *)malloc((len + 1) * sizeof(char));
-        if (!word)
-            return (NULL);                                                                                                                           
-        i = 0;                                                                                                                                   
-        while (i < len)
-        {                                                                                                                                        
-            word[i] = s[i];                                                                                                                          
-            i++;                                                                                                                                     
-        }
-        word[i] = '\0';
-        return (word);
-    }
+
+static char	*get_word(const char *s, size_t len)
+{
+	char	*word;
+	size_t	i;
+
+	word = (char *)malloc((len + 1) * sizeof(char));
+	if (!word)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		word[i] = s[i];
+		i++;
+	}
+	word[i] = '\0';
+	return (word);
+}
+
 static void	*free_all(char **str, size_t i)
 {
 	while (i > 0)
@@ -76,7 +79,7 @@ static char	**fill_words(char **new, char const *s, char c)
 		len = 0;
 		while (s[len] != '\0' && s[len] != c)
 			len++;
-		new[i] = get_word(s,len);
+		new[i] = get_word(s, len);
 		if (!new[i])
 			return (free_all(new, i));
 		i++;

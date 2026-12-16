@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: emirhyil <emirhyil@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 19:04:06 by emirhyil          #+#    #+#             */
-/*   Updated: 2026/11/23 02:06:51 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/11/27 15:20:05 by emirhyil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,9 +80,9 @@ void	add_front(t_stack *stack, t_node *new_node)
 
 double	compute_disorder(t_stack *stack_a)
 {
-	int mistakes;
-	t_node *curr;
-	t_node *next;
+	int		mistakes;
+	t_node	*curr;
+	t_node	*next;
 
 	if (!stack_a || stack_a->size < 2)
 		return (0.0);

@@ -6,7 +6,7 @@
 /*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 15:19:04 by mmetin            #+#    #+#             */
-/*   Updated: 2026/12/02 01:14:58 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/12/13 14:51:25 by mmetin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ static int	ft_put_ptr(void *ptr)
 {
 	int	len;
 
+	if (!ptr)
+		return (ft_putstr("(nil)"));
 	len = ft_putstr("0x");
 	len += ft_putnbr_base((unsigned long)ptr, "0123456789abcdef");
 	return (len);
@@ -37,6 +39,10 @@ static int	handle_format(char format, va_list *args)
 		return (ft_put_hexa(va_arg(*args, unsigned int), format));
 	else if (format == '%')
 		return (ft_putchar_fd('%', 1));
+	else if(format =='b')
+		return (ft_put_bn(va_arg(*args,unsigned int)));
+	else if(format =='r')
+		return (ft_putstr_rv(va_arg(*args,char *)));
 	return (0);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mmetin <mmetin@student.42istanbul.com.t    +#+  +:+       +#+        */
+/*   By: emirhyil <emirhyil@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:45:00 by emirhyil          #+#    #+#             */
-/*   Updated: 2026/11/26 03:54:23 by mmetin           ###   ########.fr       */
+/*   Updated: 2026/11/27 16:27:25 by emirhyil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,25 +88,16 @@ void				rrb(t_stack *b);
 void				rrr(t_stack *a, t_stack *b);
 int					find_min_position(t_stack *a);
 void				move_min_to_top(t_stack *a);
-
-/* Free operations */
 void				free_stack(t_stack *stack);
 void				free_split(char **split);
 void				error(t_stack *stack, char **numbers);
-
-/* Split & Strcmp */
 char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
-
-/* Sorting & Index */
 void				assign_indices(t_stack *a);
 void				simple_sort(t_stack *a, t_stack *b);
 void				medium_sort(t_stack *a, t_stack *b);
 void				complex_sort(t_stack *a, t_stack *b);
-void				adaptive_sort(t_stack *a, t_stack *b);
 void				execute_sort(t_stack *a, t_stack *b, t_config *config);
-
-/* Config & Parsing operations */
 void				init_config(t_config *config);
 void				count_op(t_stack *stack, t_op op);
 void				putstr_err(const char *s);
