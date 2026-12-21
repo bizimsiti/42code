@@ -6,5 +6,4 @@ if __name__ == "__main__":
     print("Age: 30 days\n")
     print("=== End of Program ===")
 
-# chmod +x dosyaadi.py 
-
+# chmod +x dosyaadi.py
