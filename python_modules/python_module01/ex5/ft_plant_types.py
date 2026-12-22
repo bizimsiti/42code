@@ -34,7 +34,7 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float,
-                 age: int, trunk_diameter: float):
+                 age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
 
@@ -50,12 +50,12 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float,
-                 age: int, harvest_season: str):
+                 age: int, harvest_season: str) -> None:
         super().__init__(name, height, age)
         self._harvest_season: str = harvest_season.capitalize()
         self._nutritional_value: float = 0.0
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Harvest season: {self._harvest_season}")
         print(f"Nutritional value: {int(self._nutritional_value)}")
@@ -64,6 +64,6 @@ class Vegetable(Plant):
         super().grow(growth_rate)
         self._nutritional_value += 0.5
 
-    def age(self):
+    def age(self) -> None:
         super().age()
         self._nutritional_value += 0.5
