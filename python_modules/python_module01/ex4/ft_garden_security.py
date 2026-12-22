@@ -35,7 +35,7 @@ class Plant:
                  print(f"Height updated: {self._height}")
 
     def grow(self, growth_rate) -> None:
-        self.height = round(self.height + growth_rate, 1)
+        self._height = round(self._height + growth_rate, 1)
 
     def show(self) -> None:
         print(f"Current state: {self._name}: {self._height:.1f}cm, {self._age} days old")
