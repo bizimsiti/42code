@@ -17,7 +17,15 @@ class Plant:
     def check_year(age: int) -> bool:
         return True if age > 365 else False
 
+    @classmethod
+    def create_anonymous(cls) -> Plant:
+        unknown = cls("Unknown plant", 0.0, 0)
+        return unknown
+
 
 if __name__ == "__main__":
     rose = Plant("rose",24,14)
     print(f" nedir sonuc -> {Plant.check_year(366)}")
+    unknown = Plant.create_anonymous()
+    unknown.show()
+    
